@@ -50,9 +50,7 @@
     var wrap = document.createElement("div");
     wrap.id = "iatmsVideos";
     wrap.setAttribute("dir", "rtl");
-    wrap.style.cssText = "max-width:560px;margin:16px auto 0;background:#ffffff;border-radius:20px;" +
-      "box-shadow:0 10px 30px rgba(11,42,74,.10);padding:18px 16px 20px;color:#14263A;" +
-      "font-family:'Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;line-height:1.6";
+    wrap.style.cssText = "margin:0 0 20px;padding-bottom:4px";
 
     var h = document.createElement("h2");
     h.textContent = "آراء العملاء في حفلة تخرجهم";
@@ -73,7 +71,7 @@
     });
 
     wrap.appendChild(row);
-    card.parentNode.insertBefore(wrap, card.nextSibling);
+    card.insertBefore(wrap, card.firstChild);
   }
 
   function boot() {
