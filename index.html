@@ -17,21 +17,14 @@
   ];
   var VIDEOS = ["4-opinion-1.mp4", "5-opinion-2.mp4"];
 
-  function addExtras() {
-    if (document.getElementById("iatmsExtras")) return;
-    if (!document.body) return;
+  function addFiles() {
+    if (document.getElementById("iatmsFiles")) return;
+    var logo = document.querySelector(".hero .logo") || document.querySelector(".hero img");
+    if (!logo) return;
 
-    var wrap = document.createElement("div");
-    wrap.id = "iatmsExtras";
-    wrap.setAttribute("dir", "rtl");
-    wrap.style.cssText = "max-width:560px;margin:0 auto 28px;background:#ffffff;border-radius:20px;" +
-      "box-shadow:0 10px 30px rgba(11,42,74,.10);padding:22px 16px 24px;color:#14263A;" +
-      "font-family:'Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;line-height:1.6";
-
-    var h1 = document.createElement("h2");
-    h1.textContent = "ملفات البرامج";
-    h1.style.cssText = "font-size:18px;font-weight:800;margin:0 0 12px";
-    wrap.appendChild(h1);
+    var box = document.createElement("div");
+    box.id = "iatmsFiles";
+    box.style.cssText = "max-width:420px;margin:12px auto 4px";
 
     FILES.forEach(function (f) {
       var a = document.createElement("a");
@@ -39,16 +32,35 @@
       a.textContent = f[1];
       a.target = "_blank";
       a.rel = "noopener";
-      a.style.cssText = "display:flex;align-items:center;justify-content:center;width:100%;" +
-        "min-height:52px;border:1px solid #D7E1EC;border-radius:14px;background:#F7FAFD;" +
-        "color:#0B2A4A;text-decoration:none;font-weight:700;font-size:16px;margin-bottom:10px";
-      wrap.appendChild(a);
+      a.style.cssText = "display:block;min-height:44px;line-height:44px;text-align:center;" +
+        "border:1px solid rgba(255,255,255,.45);border-radius:12px;background:rgba(255,255,255,.12);" +
+        "color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;margin-bottom:8px;" +
+        "font-family:'Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif";
+      box.appendChild(a);
     });
 
-    var h2 = document.createElement("h2");
-    h2.textContent = "آراء العملاء";
-    h2.style.cssText = "font-size:18px;font-weight:800;margin:20px 0 12px";
-    wrap.appendChild(h2);
+    logo.parentNode.insertBefore(box, logo.nextSibling);
+  }
+
+  function addVideos() {
+    if (document.getElementById("iatmsVideos")) return;
+    var card = document.querySelector("main.card");
+    if (!card) return;
+
+    var wrap = document.createElement("div");
+    wrap.id = "iatmsVideos";
+    wrap.setAttribute("dir", "rtl");
+    wrap.style.cssText = "max-width:560px;margin:16px auto 0;background:#ffffff;border-radius:20px;" +
+      "box-shadow:0 10px 30px rgba(11,42,74,.10);padding:18px 16px 20px;color:#14263A;" +
+      "font-family:'Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;line-height:1.6";
+
+    var h = document.createElement("h2");
+    h.textContent = "آراء العملاء في حفلة تخرجهم";
+    h.style.cssText = "font-size:17px;font-weight:800;margin:0 0 12px;text-align:center";
+    wrap.appendChild(h);
+
+    var row = document.createElement("div");
+    row.style.cssText = "display:flex;gap:10px;align-items:stretch";
 
     VIDEOS.forEach(function (src) {
       var v = document.createElement("video");
@@ -56,11 +68,17 @@
       v.controls = true;
       v.setAttribute("playsinline", "");
       v.preload = "metadata";
-      v.style.cssText = "display:block;width:100%;border-radius:14px;margin-bottom:12px;background:#000";
-      wrap.appendChild(v);
+      v.style.cssText = "flex:1 1 0;min-width:0;height:220px;object-fit:cover;border-radius:12px;background:#000";
+      row.appendChild(v);
     });
 
-    document.body.appendChild(wrap);
+    wrap.appendChild(row);
+    card.parentNode.insertBefore(wrap, card.nextSibling);
+  }
+
+  function boot() {
+    addFiles();
+    addVideos();
   }
 
   fetch("3-index.html", { cache: "no-store" })
@@ -69,7 +87,7 @@
       document.open();
       document.write(t);
       document.close();
-      setTimeout(addExtras, 0);
+      setTimeout(boot, 0);
     })
     .catch(function () { location.replace("3-index.html"); });
 })();
